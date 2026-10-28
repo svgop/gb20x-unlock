@@ -1,0 +1,20 @@
+Package: gb20x-unlock
+Version: 0.1.0~experimental1
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: gb20x-unlock project <gb20x-unlock@localhost>
+Description: experimental offline ucodes-container patcher for NVIDIA RTX 50-series research
+ gb20x-unlock parses, patches, verifies, and restores GSP firmware
+ ucodes-container images ("gb20x") used by NVIDIA RTX 50-series
+ (Blackwell) boards. All operations are offline, file-level transforms
+ on a local firmware image; the tool never executes on, or
+ communicates with, a GPU.
+ .
+ Commands: inspect, dryrun, patch, verify, restore.
+ .
+ WARNING: experimental research software. Patched firmware images are
+ unverified by NVIDIA and may render the target board unusable. Use
+ only on research images you can afford to lose.
+ .
+ License: CC BY-NC 4.0 (see /usr/share/doc/gb20x-unlock/copyright).

@@ -1,0 +1,10 @@
+gb20x-unlock
+gb20x-unlock.exe
+*.o
+*.bak
+build/
+tests/
+*.tmp-patch
+
+# packaging/ ships the built binary and doc dirs named gb20x-unlock — never ignore them there
+!packaging/**/gb20x-unlock

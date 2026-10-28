@@ -1,0 +1,80 @@
+.TH GB20X-UNLOCK 1 "2026-10-28" "gb20x-unlock 0.1.0~experimental1" "User Commands"
+.SH NAME
+gb20x-unlock \- experimental offline ucodes-container patcher for NVIDIA RTX 50-series research
+.SH SYNOPSIS
+.B gb20x-unlock
+.I COMMAND FILE
+.RI [ OPTIONS ]
+.SH DESCRIPTION
+.B gb20x-unlock
+parses, patches, verifies, and restores GSP firmware ucodes-container
+images ("gb20x") used by NVIDIA RTX 50-series (Blackwell) boards.
+All operations are offline, file-level transforms on a local firmware
+image. The tool never executes on, or communicates with, a GPU.
+Running it with no arguments prints the usage banner and exits 4.
+.SH COMMANDS
+.TP
+.B inspect
+.IR FILE
+Parse the container and show loader state.
+.TP
+.B dryrun
+.IR FILE " [" OPTIONS ]
+Patch in memory, verify, and report; the file on disk is untouched.
+.TP
+.B patch
+.IR FILE " [" OPTIONS "] " \-\-\|yes
+Back up the image to
+.IB FILE .bak
+and patch it in place.
+.TP
+.B verify
+.IR FILE
+Check the patched state of the image.
+.TP
+.B restore
+.IR FILE
+Revert the image from
+.IB FILE .bak .
+.SH OPTIONS
+.TP
+.BI \-\-ss0 " HEX"
+Sigma-slot 0 constant (default 0x88888888).
+.TP
+.BI \-\-ss1 " HEX"
+Sigma-slot 1 constant (default 0x8).
+.TP
+.BI \-\-en " HEX"
+Enable constant (default 0x1).
+.TP
+.BI \-\-tiles " N"
+Tile count.
+.TP
+.BI \-\-emit " PATH"
+Write the patched image to
+.I PATH
+instead of modifying the input.
+.TP
+.B \-\-replace
+.TP
+.BI \-\-slots " N\fR,\fBN\fR,\fBN"
+Replace existing table slots (staging-independent; overwrites boot
+writes). Inspect first and choose slots deliberately.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 4
+Usage error (no or invalid arguments).
+.TP
+.B nonzero
+Command-specific failure; see stderr for detail.
+.SH WARNING
+Experimental research software. Patched firmware images are unverified
+by NVIDIA and may render the target board unusable. Use only on
+research images you can afford to lose.
+.SH LICENSE
+CC BY-NC 4.0. See
+.I /usr/share/doc/gb20x-unlock/copyright
+for the full notice.

@@ -1,0 +1,3 @@
+#!/bin/sh
+# AppRun: launch the bundled binary relative to this script.
+exec "$(dirname "$0")/usr/bin/gb20x-unlock" "$@"

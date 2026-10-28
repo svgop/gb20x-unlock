@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.10)
+project(gb20x-unlock CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(gb20x-unlock src/main.cpp src/lib.cpp)
+if(WIN32)
+  set_target_properties(gb20x-unlock PROPERTIES OUTPUT_NAME gb20x-unlock)
+endif()

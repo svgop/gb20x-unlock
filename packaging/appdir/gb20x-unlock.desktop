@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=gb20x-unlock
+Comment=Experimental RTX 50-series tensor-rate unlock research tool (CLI)
+Exec=gb20x-unlock
+Icon=gb20x-unlock
+Terminal=true
+Categories=System;Utility;
